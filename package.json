@@ -1,0 +1,29 @@
+{
+  "name": "nutriai-proxy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI proxy for NutriAI — holds the Groq API key and turns a meal photo into structured nutrition JSON.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "compare": "tsx scripts/compare-models.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "groq-sdk": "^0.9.1",
+    "multer": "^2.0.1",
+    "tsx": "^4.19.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

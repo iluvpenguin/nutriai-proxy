@@ -1,0 +1,17 @@
+# Render Blueprint — describes how Render should build and run this service.
+# Render auto-detects this file when you connect the GitHub repo.
+services:
+  - type: web
+    name: nutriai-proxy
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      # Set this manually in the Render dashboard. sync:false means do not
+      # write it to the repo or to Render's blueprint state.
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SCAN_MODEL
+        value: meta-llama/llama-4-scout-17b-16e-instruct
